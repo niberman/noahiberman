@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/inoah-eval.mjs && npm run build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
     "api/**/*.py": {
