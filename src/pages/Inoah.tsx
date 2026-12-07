@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { SEO } from "@/components/SEO";
+import { routeMeta } from "@/data/routeMeta";
 
 // The shell is eager so the page paints instantly with a fixed-size card and
 // nothing shifts when the conversation surface arrives inside it.
@@ -26,8 +27,8 @@ export default function Inoah() {
   return (
     <main className="min-h-screen">
       <SEO
-        title="iNoah | Noah Berman's AI twin"
-        description="Ask iNoah about Noah Berman's flying, ventures, and education. An AI built by Noah that answers from his public notes."
+        title={routeMeta.inoah.title}
+        description={routeMeta.inoah.description}
         canonical="https://noahiberman.com/inoah"
       />
       <section className="container mx-auto px-4 pt-24 pb-10 sm:pt-28 sm:pb-16">

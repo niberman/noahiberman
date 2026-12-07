@@ -1,6 +1,5 @@
 import { useParams } from "react-router-dom";
 import { SEO } from "@/components/SEO";
-import { Badge } from "@/components/ui/badge";
 import { caseStudyById } from "@/data/caseStudies";
 import { BODY, BackLink, CARD_TITLE, EYEBROW, PageHeader, PageShell } from "@/components/editorial/EditorialPage";
 import { Reveal } from "@/components/editorial/fx";
@@ -59,13 +58,6 @@ export default function CaseStudyDetail() {
         ))}
       </ul>
 
-      <Reveal className="flex flex-wrap gap-2">
-        {study.stack.map((tech) => (
-          <Badge key={tech} variant="secondary">
-            {tech}
-          </Badge>
-        ))}
-      </Reveal>
     </PageShell>
   );
 }

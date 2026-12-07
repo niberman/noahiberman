@@ -5,7 +5,6 @@ export interface CaseStudy {
   category: string;
   year: string;
   status: string;
-  stack: string[];
   summary: string;
   highlights: string[];
   accent: "aviation" | "education" | "business";
@@ -22,17 +21,16 @@ export const caseStudies: CaseStudy[] = [
     id: "flight-school-ops",
     title: "Flight-School Operations Platform",
     tagline: "Maintenance state, squawks and grounding rules, built to production.",
-    category: "Multi-tenant SaaS / Aviation",
+    category: "Aviation Operations",
     year: "2025 - 2026",
     status: "Built to production",
-    stack: ["Next.js", "TypeScript", "Supabase", "Postgres", "Expo"],
     summary:
-      "A multi-tenant operations system for small flight schools: multi-participant bookings with two-phase compliance gating, a squawk engine with conditional grounding, telemetry monitoring, ramp operations, notifications, and billing. Web app plus a native mobile app, one backend.",
+      "An operations system for small flight schools. A booking only goes through when the pilot, the aircraft and the pilot's currency all check out, squawks ground an aircraft when the rules say to, and engine data is watched against its limits. Ramp operations, notifications and billing are in it too, on the web and in a mobile app.",
     highlights: [
       "Bookings gated on pilot, aircraft, and currency checks",
       "Squawk engine with MEL-style conditional grounding",
       "Telemetry monitoring with automatic grounding",
-      "Web and mobile clients on one Supabase backend",
+      "Web and mobile apps on one backend",
     ],
     accent: "aviation",
     featured: true,
@@ -44,7 +42,6 @@ export const caseStudies: CaseStudy[] = [
     category: "Pilot Tools / Beechcraft Travel Air",
     year: "Ongoing",
     status: "In use in the aircraft",
-    stack: ["ForeFlight"],
     summary:
       "I built the ForeFlight weight-and-balance template and the digital checklist I use as pilot in command of a 1962 Beechcraft Travel Air, a light piston twin.",
     highlights: [
@@ -61,7 +58,6 @@ export const caseStudies: CaseStudy[] = [
     category: "Mechanical Design / University of Denver",
     year: "DU coursework",
     status: "Four-person team project",
-    stack: ["SolidWorks", "3D printing"],
     summary:
       "A mechanical engineering design project at the University of Denver. I proposed the concept the team selected for the final frame and ice-holding seat, modeled the knee seat in SolidWorks, integrated my teammates' parts into a 20% scale assembly, 3D printed it, and ran turning and obstacle-clearance tests.",
     highlights: [
@@ -76,17 +72,15 @@ export const caseStudies: CaseStudy[] = [
     id: "smoothie-king-checklist",
     title: "Shift Checklist Platform",
     tagline: "Built alone. In use.",
-    category: "Production SaaS / QSR Operations",
+    category: "Restaurant Operations",
     year: "2026",
     status: "In use at a Denver Smoothie King franchise",
-    stack: ["React", "TypeScript", "Supabase", "Tailwind CSS", "Vercel"],
     summary:
       "A complete in-store checklist system for quick-service restaurants. Staff sign in with a PIN and land directly on their shift checklist. Managers open and close shift segments, run the pre-shift huddle, and approve gated stages. Owners and ops managers author checklists, manage people, and read completion reports.",
     highlights: [
       "PIN-based staff sign-in built for shared shift tablets",
       "Manager huddles and gated stage approvals",
       "Owner consoles for checklist authoring and reporting",
-      "Row-level security across every table",
     ],
     accent: "business",
     featured: true,
@@ -98,11 +92,10 @@ export const caseStudies: CaseStudy[] = [
     category: "AI / Aviation Training",
     year: "2026",
     status: "Open source",
-    stack: ["Python", "RAG", "OpenAI API", "Supabase"],
     summary:
-      "A retrieval-augmented app that simulates FAA practical-test scenarios for pilots. It asks the questions a designated examiner asks, drawn from the actual Airman Certification Standards, and grades the answers like the oral exam it imitates.",
+      "An app that simulates FAA practical-test scenarios for pilots. It asks the questions a designated examiner asks, drawn from the actual Airman Certification Standards, and grades the answers like the oral exam it imitates.",
     highlights: [
-      "RAG over the real ACS source material",
+      "Grades answers the way an examiner would",
       "Scenario-driven oral exam simulation",
       "Built by a pilot who has sat these checkrides",
     ],
@@ -115,7 +108,6 @@ export const caseStudies: CaseStudy[] = [
     category: "E-commerce / Client Build",
     year: "2026",
     status: "Live",
-    stack: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Vercel"],
     summary:
       "A production ordering site for a pet-portrait artist in Bilbao, Spain. Customers browse the gallery, pick a format, and submit an order request with a photo of their pet. The full flow is in Spanish, built for real paying orders, not a demo.",
     highlights: [
@@ -132,12 +124,11 @@ export const caseStudies: CaseStudy[] = [
     category: "AI Infrastructure / Personal Systems",
     year: "2026",
     status: "In use",
-    stack: ["Hermes Agent", "Python", "Tailscale", "Whisper", "OpenRouter"],
     summary:
       "A self-hosted agent stack built on Nous Research's open-source Hermes Agent, set up and run by me across my own machines over a private mesh network. Voice input, a web dashboard, and a full backup-and-restore path so the whole system can be reactivated on any machine.",
     highlights: [
-      "Services distributed over a private Tailscale mesh",
-      "Voice input via Whisper",
+      "Runs across my own machines on a private network",
+      "Voice input",
       "One-repo backup and restore",
     ],
     accent: "business",

@@ -1,7 +1,15 @@
 import fs from 'fs';
 
-// Read the CSV file
-const csv = fs.readFileSync('public/logbook_2025-11-02_15_21_00.csv', 'utf-8');
+// Read the CSV file. The raw ForeFlight export carries instructor names,
+// passengers and remarks, so it lives in data/ (gitignored) and never in
+// public/, where Vercel would serve it to anyone. Export a fresh logbook
+// from ForeFlight and save it as data/logbook.csv before running this.
+const LOGBOOK = 'data/logbook.csv';
+if (!fs.existsSync(LOGBOOK)) {
+  console.error(`Missing ${LOGBOOK}. Export the logbook from ForeFlight and save it there.`);
+  process.exit(1);
+}
+const csv = fs.readFileSync(LOGBOOK, 'utf-8');
 const lines = csv.split('\n');
 
 // Airport code to city name mapping

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { routeMeta } from "@/data/routeMeta";
 import { Button } from "@/components/ui/button";
 import { BODY, CARD_TITLE, EYEBROW, H2, INTRO, PageShell } from "@/components/editorial/EditorialPage";
 import { Reveal, rise } from "@/components/editorial/fx";
@@ -41,8 +42,8 @@ export default function Es() {
   return (
     <PageShell lang="es">
       <SEO
-        title="Noah Berman | Piloto comercial e ingeniero en Denver, Colorado"
-        description="Noah Berman es piloto comercial de la FAA con habilitaciones de instrumentos, multimotor y helicóptero, y construye las herramientas que usan pilotos y operadores. Denver, Colorado. Graduado de la Universidad de Denver."
+        title={routeMeta.es.title}
+        description={routeMeta.es.description}
       />
       <header className="mb-[clamp(48px,7vw,96px)]">
         <p className={`ed-rise mb-[clamp(20px,3vw,32px)] ${EYEBROW}`} style={rise(0.05)}>

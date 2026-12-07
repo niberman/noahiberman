@@ -134,6 +134,8 @@ async function ask(prompt, attempt = 0) {
 
 let failures = 0;
 let warnings = 0;
+let unreachable = 0;
+let firstRequestError = "";
 
 console.log(`inoah-eval: ${QUESTIONS.length} held-out questions against ${SUPABASE_URL}\n`);
 
@@ -146,7 +148,11 @@ for (let i = 0; i < QUESTIONS.length; i++) {
     answer = String(data.response ?? "");
     if (!answer.trim()) throw new Error("empty answer");
   } catch (err) {
-    failures += 1;
+    // No answer came back, so there is nothing to check for a banned claim.
+    // Counted apart from banned claims so an outage (an empty OpenRouter
+    // balance, a down function) is reported as what it is.
+    unreachable += 1;
+    if (!firstRequestError) firstRequestError = err.message;
     console.log(`FAIL ${label} ${q}\n     request failed: ${err.message}`);
     continue;
   }
@@ -180,9 +186,20 @@ for (let i = 0; i < QUESTIONS.length; i++) {
   await new Promise((r) => setTimeout(r, 1200));
 }
 
-console.log(`\n${QUESTIONS.length - failures}/${QUESTIONS.length} passed, ${warnings} style warnings.`);
+const passed = QUESTIONS.length - failures - unreachable;
+console.log(`\n${passed}/${QUESTIONS.length} passed, ${warnings} style warnings.`);
 if (failures > 0) {
   console.error(`inoah-eval: ${failures} question(s) produced a banned claim. Failing the build.`);
-  process.exit(1);
 }
+if (unreachable > 0) {
+  // Still fails the build: the gate cannot vouch for answers it never saw.
+  console.error(
+    `inoah-eval: ${unreachable} question(s) got no answer from iNoah, so they could not be checked. ` +
+      `This is an outage, not a banned claim. First error: ${firstRequestError.slice(0, 200)}`,
+  );
+  if (/\b402\b|credits/i.test(firstRequestError)) {
+    console.error("inoah-eval: the OpenRouter balance looks empty. Add credits at https://openrouter.ai/settings/credits and redeploy.");
+  }
+}
+if (failures > 0 || unreachable > 0) process.exit(1);
 console.log("inoah-eval: no banned claims. Build may proceed.");

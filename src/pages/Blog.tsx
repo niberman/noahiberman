@@ -1,5 +1,6 @@
 import { BlogSectionContent } from "@/components/sections/BlogSection";
 import { SEO } from "@/components/SEO";
+import { routeMeta } from "@/data/routeMeta";
 import { BackLink, PageHeader, PageShell } from "@/components/editorial/EditorialPage";
 
 export default function Blog() {
@@ -9,8 +10,8 @@ export default function Blog() {
     // and then shoving it down when the rows land.
     <PageShell width="max-w-[1000px]" className="min-h-screen">
       <SEO
-        title="Blog | Noah Berman"
-        description="Aviation, AI systems, and technology insights from Noah Berman, a Denver-based commercial pilot, software engineer, and entrepreneur."
+        title={routeMeta.blog.title}
+        description={routeMeta.blog.description}
       />
       <BackLink to="/">Back to Home</BackLink>
       <PageHeader

@@ -12,7 +12,7 @@ interface SEOProps {
 
 export function SEO({
   title = "Noah Berman | Commercial Pilot and Engineer, Denver",
-  description = "Noah Berman is an FAA Commercial Pilot, airplanes and helicopters, who builds the tools pilots and operators use. Denver, Colorado. University of Denver graduate.",
+  description = "Noah Berman is an FAA Commercial Pilot, multi-engine and instrument rated with a private helicopter rating, who builds the tools pilots and operators use. Denver, Colorado. University of Denver graduate.",
   image = "https://noahiberman.com/og-image.png",
   type = "website",
   canonical,

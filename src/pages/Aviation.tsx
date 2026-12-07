@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight, Award, GraduationCap, Plane, Radio } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { routeMeta } from "@/data/routeMeta";
 import { useFlightStats } from "@/hooks/use-flight-stats";
 import { aviationTimeline } from "@/data/aviationTimeline";
 import { scrollToId } from "@/lib/lenis-ref";
@@ -73,8 +74,8 @@ export default function Aviation() {
   return (
     <EditorialPage>
       <SEO
-        title="Aviation | Noah Berman"
-        description="Commercial pilot, single and multi-engine, instrument rated, rotorcraft-helicopter. The full flying record, synced live from ForeFlight."
+        title={routeMeta.aviation.title}
+        description={routeMeta.aviation.description}
       />
 
       <LiveStats />

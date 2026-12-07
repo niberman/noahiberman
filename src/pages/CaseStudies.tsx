@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { routeMeta } from "@/data/routeMeta";
 import { caseStudies } from "@/data/caseStudies";
 import { EditorialPage, EYEBROW, PAD_X } from "@/components/editorial/EditorialPage";
 import { m } from "framer-motion";
@@ -14,8 +15,8 @@ export default function CaseStudies() {
   return (
     <EditorialPage>
       <SEO
-        title="Work | Noah Berman"
-        description="Work by Noah Berman: aviation software built to production, the cockpit references he flies with, a SolidWorks seat design, and platforms in use."
+        title={routeMeta.work.title}
+        description={routeMeta.work.description}
       />
 
       <section className={`flex min-h-[92vh] flex-col items-center justify-center pt-[140px] pb-[60px] text-center ${PAD_X}`}>

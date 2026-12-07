@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { promises as fs } from "node:fs";
 import { componentTagger } from "lovable-tagger";
+import { writeRoutePages } from "./build/routePages";
 
 // Critical-CSS extraction: beasties inlines only the rules the shipped HTML
 // uses and rewrites the entry stylesheet link to a media="print" onload swap,
@@ -26,6 +27,11 @@ const criticalCss = (): Plugin => ({
       logLevel: "warn",
     });
     await fs.writeFile(file, await beasties.process(html));
+
+    // Per-route HTML is cut from the finished index.html, so it runs here,
+    // after the critical-CSS rewrite, not as its own closeBundle hook (those
+    // run in parallel and could read index.html before beasties writes it).
+    await writeRoutePages(path.resolve(__dirname, "dist"));
   },
 });
 

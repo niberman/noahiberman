@@ -1,35 +1,12 @@
 import { useEffect, useState } from "react";
 import { Waves, Snowflake, Mountain, Cross } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { routeMeta } from "@/data/routeMeta";
+import { NOW_UPDATED, RIGHT_NOW } from "@/data/now";
 import { CarillonEmbed } from "@/components/CarillonEmbed";
 import { EditorialPage, EYEBROW, PAD_X } from "@/components/editorial/EditorialPage";
 import { m } from "framer-motion";
 import { Reveal, glow, rise, tilt, useParallax } from "@/components/editorial/fx";
-
-const NOW_UPDATED = "November 2026";
-
-const RIGHT_NOW = [
-  {
-    title: "Looking for a full-time role",
-    body: "Somewhere pilots and engineers work on the same aircraft: cockpit design, flight test or product. Open to relocating.",
-  },
-  {
-    title: "Software consulting through Aviari",
-    body: "Custom software for small businesses while I look. Recent work is on the Work page.",
-  },
-  {
-    title: "Working toward the CFI",
-    body: "Written tests done, lesson plans underway. Teaching other people to fly is the next rating.",
-  },
-  {
-    title: "Flying out of Centennial (KAPA)",
-    body: "Single and multi-engine, fixed-wing and helicopter, mountains whenever the weather allows.",
-  },
-  {
-    title: "Graduated from DU",
-    body: "BA Applied Computing, minors in Entrepreneurship and Spanish, June 2026.",
-  },
-];
 
 const NEXT: { title: string; body: string }[] = [];
 
@@ -91,8 +68,8 @@ export default function Now() {
   return (
     <EditorialPage>
       <SEO
-        title="Now | Noah Berman"
-        description="What Noah Berman is doing right now: looking for a full-time aviation role, software consulting through Aviari, working toward a CFI, and flying out of Centennial."
+        title={routeMeta.now.title}
+        description={routeMeta.now.description}
       />
       <div className={`mx-auto max-w-[1200px] pt-[clamp(130px,18vh,190px)] pb-[clamp(96px,14vw,180px)] ${PAD_X}`}>
         <div
