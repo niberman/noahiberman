@@ -16,7 +16,9 @@
  * JavaScript never see this block: React replaces it exactly as it replaced
  * the homepage hero before. Readers without JavaScript get the page's words.
  *
- * vercel.json rewrites each route to its file ahead of the SPA catch-all.
+ * Vercel serves a file that exists before applying the SPA catch-all rewrite,
+ * so /work resolves to dist/work/index.html with no vercel.json change, and an
+ * unknown path such as /work/nope still falls through to the app.
  * Titles and descriptions come from src/data/routeMeta.ts, the same strings
  * the pages hand to <SEO>, so the two cannot drift.
  */

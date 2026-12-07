@@ -11,8 +11,10 @@
   <meta name="color-scheme" content="only dark" />
   <meta name="darkreader-lock" />
 
-  <!-- The static shell in <body> is the homepage hero, and every route is
-       served this same file. On a deep link (/work, /blog/...) the visitor
+  <!-- The static shell in <body> is the homepage hero. Public routes get
+       their own copy of this file at build time (build/routePages.ts), with
+       a plain content block in place of the hero; every other route is
+       served this file as is. On a deep link (/work, /blog/...) the visitor
        used to see the homepage hero flash before React swapped in the real
        page. This runs before <body> is parsed, so the shell never paints
        there. Inline on purpose: the main stylesheet loads async. -->
